@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fix prettier and eslint check in zimui QA CI (#145)
+- Search results do not open pages whose path contains an apostrophe or other special characters
 
 ## [0.1.1] - 2024-01-14
 

@@ -1,9 +1,10 @@
 import re
+from unittest.mock import MagicMock
 
 import pytest
 
 from mindtouch2zim.client import LibraryPage, LibraryTree
-from mindtouch2zim.processor import ContentFilter
+from mindtouch2zim.processor import ContentFilter, Processor
 
 
 @pytest.fixture(scope="module")
@@ -261,3 +262,21 @@ def test_content_filter(
     content_filter: ContentFilter, expected_ids: list[str], library_tree: LibraryTree
 ):
     assert [page.id for page in content_filter.filter(library_tree)] == expected_ids
+
+
+def test_indexing_item_redirect_with_apostrophe_in_path():
+    # page paths often contain an apostrophe (e.g. "Newton's Laws"), which must not
+    # terminate the quoted URL of the meta refresh redirect
+    creator = MagicMock()
+    Processor()._add_indexing_item_to_zim(  # pyright: ignore[reportPrivateUsage]
+        creator=creator,
+        title="5: Newton's Laws",
+        content="",
+        fname="page_123",
+        zimui_redirect="Bookshelves/Physics/5:_Newton's_Laws",
+    )
+    html_content = creator.add_item_for.call_args.kwargs["content"].decode("utf-8")
+    assert (
+        "content=\"0;URL='../index.html#/Bookshelves/Physics/5%3A_Newton%27s_Laws'\""
+        in html_content
+    )
