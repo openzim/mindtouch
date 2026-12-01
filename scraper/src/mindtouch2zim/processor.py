@@ -6,6 +6,7 @@ from http import HTTPStatus
 from io import BytesIO
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import backoff
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -698,7 +699,7 @@ class Processor:
         This item is a very basic HTML which automatically redirect to proper Vue.JS URL
         """
 
-        redirect_url = f"../index.html#/{zimui_redirect}"
+        redirect_url = f"../index.html#/{quote(zimui_redirect)}"
         html_content = (
             f"<html><head><title>{title}</title>"
             f'<meta http-equiv="refresh" content="0;URL=\'{redirect_url}\'" />'
