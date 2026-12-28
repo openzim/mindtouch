@@ -20,5 +20,9 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
+  },
+  build: {
+    outDir: '../scraper/src/mindtouch2zim/zimui',
+    emptyOutDir: true
   }
 })

@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+import mindtouch2zim.context
 import mindtouch2zim.entrypoint
 from mindtouch2zim.context import Context
 from mindtouch2zim.entrypoint import prepare_context
@@ -81,7 +82,11 @@ def test_entrypoint_missing(good_cli_args: list[str], missing_input: str, tmpdir
         pytest.param("overwrite_existing_zim", False, id="overwrite"),
         pytest.param("debug", False, id="debug"),
         pytest.param("output_folder", Path("/output"), id="output_folder"),
-        pytest.param("zimui_dist", Path("../zimui/dist"), id="zimui_dist"),
+        pytest.param(
+            "zimui_dist",
+            Path(mindtouch2zim.context.__file__ or "").parent / "zimui",
+            id="zimui_dist",
+        ),
         pytest.param("stats_filename", None, id="stats_filename"),
         pytest.param("illustration_url", None, id="illustration_url"),
         pytest.param("s3_url_with_credentials", None, id="s3_url_with_credentials"),

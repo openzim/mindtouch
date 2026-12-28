@@ -1,9 +1,9 @@
 FROM node:22-alpine AS zimui
 
 WORKDIR /src
-COPY zimui /src
-RUN yarn install --frozen-lockfile
-RUN yarn build
+COPY . /src
+RUN cd zimui && yarn install --frozen-lockfile
+RUN cd zimui && yarn build
 
 FROM python:3.13-bookworm
 LABEL org.opencontainers.image.source=https://github.com/openzim/mindtouch
@@ -30,20 +30,21 @@ COPY scraper/src/mindtouch2zim/__about__.py /src/scraper/src/mindtouch2zim/__abo
 # Install Python dependencies
 RUN pip install --no-cache-dir /src/scraper
 
-# Copy code + associated artifacts
+# Copy code
 COPY scraper/src /src/scraper/src
+
+# Copy zimui build output
+COPY --from=zimui /src/scraper/src/mindtouch2zim/zimui /src/scraper/src/mindtouch2zim/zimui
+
+# Copy associated artifacts
 COPY *.md LICENSE /src/
 
 # Install + cleanup
 RUN pip install --no-cache-dir /src/scraper \
  && rm -rf /src/scraper
 
-# Copy zimui build output
-COPY --from=zimui /src/dist /src/zimui
-
-ENV MINDTOUCH_ZIMUI_DIST=/src/zimui \
-    MINDTOUCH_OUTPUT=/output \
-    MINDTOUCH_TMP=/tmp\
+ENV MINDTOUCH_OUTPUT=/output \
+    MINDTOUCH_TMP=/tmp \
     MINDTOUCH_CONTACT_INFO=https://www.kiwix.org
 
 CMD ["mindtouch2zim", "--help"]
