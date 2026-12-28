@@ -316,3 +316,4 @@ pyrightconfig.json
 output
 tmp
 scraper/src/mindtouch2zim/mathjax
+scraper/src/mindtouch2zim/zimui/

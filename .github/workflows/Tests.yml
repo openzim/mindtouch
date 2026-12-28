@@ -101,6 +101,9 @@ jobs:
         run: |
           docker build -t mindtouch2zim .
 
+      - name: Ensure zimui and its files are present in Docker image
+        run: docker run --rm mindtouch2zim python -c "from pathlib import Path; import mindtouch2zim; path = Path(mindtouch2zim.__file__).parent / 'zimui'; assert (path / 'index.html').is_file() and (path / 'assets').is_dir(), 'zimui not found'"
+
       - name: Run scraper
         run: docker run -v $PWD/output:/output mindtouch2zim mindtouch2zim --library-url https://geo.libretexts.org --name libretexts.org_en_geo --creator LibreTexts --title "LibreTexts Geosciences" --description "Geosciences courses from libretexts.org" --root-page-id 28207 --file-name "tests_en_libretexts-geo"
 
